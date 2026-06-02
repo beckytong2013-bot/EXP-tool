@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>喜愛太陽能科技有限公司 | 把太陽帶回家</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#166534',
+              'green-light': '#15803d',
+              'green-dark': '#14532d',
+              orange: '#f59e0b',
+              'orange-light': '#fbbf24',
+            },
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(22, 101, 52, 0.92) 0%, rgba(20, 83, 45, 0.85) 45%, rgba(245, 158, 11, 0.35) 100%);
+    }
+    .sun-glow {
+      box-shadow: 0 0 60px rgba(245, 158, 11, 0.25);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-sun {
+      animation: float 4s ease-in-out infinite;
+    }
+    .nav-scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 4px 24px rgba(22, 101, 52, 0.08);
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 antialiased">
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="#" class="flex items-center gap-2 group">
+          <span class="w-9 h-9 rounded-full bg-brand-orange flex items-center justify-center text-white text-lg font-bold sun-glow float-sun">☀</span>
+          <span class="font-bold text-white nav-logo-text transition-colors text-sm sm:text-base">喜愛太陽能</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#about" class="nav-link text-white/90 hover:text-brand-orange transition-colors text-sm font-medium">關於我們</a>
+          <a href="#team" class="nav-link text-white/90 hover:text-brand-orange transition-colors text-sm font-medium">創辦團隊</a>
+          <a href="#products" class="nav-link text-white/90 hover:text-brand-orange transition-colors text-sm font-medium">產品亮點</a>
+          <a href="#tech" class="nav-link text-white/90 hover:text-brand-orange transition-colors text-sm font-medium">技術創新</a>
+          <a href="#testimonials" class="nav-link text-white/90 hover:text-brand-orange transition-colors text-sm font-medium">客戶見證</a>
+          <a href="#contact" class="px-5 py-2 bg-brand-orange text-white text-sm font-semibold rounded-full hover:bg-brand-orange-light transition-colors">聯絡我們</a>
+        </div>
+        <button id="menu-btn" type="button" class="md:hidden p-2 text-white nav-menu-icon" aria-label="開啟選單">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+      <div class="px-4 py-4 flex flex-col gap-3">
+        <a href="#about" class="mobile-link py-2 text-brand-green font-medium">關於我們</a>
+        <a href="#team" class="mobile-link py-2 text-brand-green font-medium">創辦團隊</a>
+        <a href="#products" class="mobile-link py-2 text-brand-green font-medium">產品亮點</a>
+        <a href="#tech" class="mobile-link py-2 text-brand-green font-medium">技術創新</a>
+        <a href="#testimonials" class="mobile-link py-2 text-brand-green font-medium">客戶見證</a>
+        <a href="#contact" class="mobile-link py-3 text-center bg-brand-orange text-white font-semibold rounded-lg">聯絡我們</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1920&q=80"
+      alt="太陽能板與藍天"
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-24 pb-16">
+      <p class="reveal inline-block px-4 py-1.5 mb-6 text-sm font-medium text-brand-orange bg-white/15 backdrop-blur rounded-full border border-white/20">
+        成立於 2023 · 家用及輕便式微型太陽能
+      </p>
+      <h1 class="reveal text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-4">
+        喜愛太陽能科技有限公司
+      </h1>
+      <p class="reveal text-xl sm:text-2xl lg:text-3xl font-bold text-brand-orange-light mb-6">
+        把太陽帶回家
+      </p>
+      <p class="reveal max-w-2xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed mb-10">
+        讓每一個普通家庭都能輕鬆擁有乾淨、便攜的太陽能。我們專注研發與銷售家用及輕便式微型太陽能電池板，以科技點亮綠色未來。
+      </p>
+      <div class="reveal flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#products" class="px-8 py-4 bg-brand-orange text-white font-bold rounded-full hover:bg-brand-orange-light transition-all hover:scale-105 shadow-lg shadow-brand-orange/30">
+          探索產品
+        </a>
+        <a href="#contact" class="px-8 py-4 bg-white/15 backdrop-blur text-white font-bold rounded-full border-2 border-white/40 hover:bg-white/25 transition-all">
+          立即諮詢
+        </a>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-white/70">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+  </header>
+
+  <section id="about" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14 reveal">
+        <span class="text-brand-orange font-semibold text-sm tracking-wider uppercase">About Us</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-brand-green">關於我們</h2>
+        <p class="mt-4 max-w-2xl mx-auto text-gray-600 leading-relaxed">
+          從一個簡單的信念出發：潔淨能源不應遙不可及。
+        </p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal order-2 lg:order-1">
+          <p class="text-gray-600 leading-relaxed mb-4">
+            喜愛太陽能科技有限公司成立於 2023 年，由三位擁有博士學位的能源與材料專家共同創立。我們看見許多家庭渴望降低電費、減少碳足跡，卻被傳統太陽能系統的高成本與複雜安裝所阻擋。
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            因此，我們致力於開發<strong class="text-brand-green">極致輕便、安裝簡單、高轉換效率</strong>的微型太陽能解決方案——從陽台到屋頂，從家居到戶外，讓太陽能真正走進日常生活。
+          </p>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-6 text-center">
+            <div class="px-6 py-4 bg-gray-50 rounded-2xl min-w-[120px]">
+              <p class="text-3xl font-black text-brand-green" data-count="2023">2023</p>
+              <p class="text-sm text-gray-500 mt-1">成立年份</p>
+            </div>
+            <div class="px-6 py-4 bg-gray-50 rounded-2xl min-w-[120px]">
+              <p class="text-3xl font-black text-brand-orange"><span data-count="23.5">0</span>%</p>
+              <p class="text-sm text-gray-500 mt-1">轉換效率</p>
+            </div>
+            <div class="px-6 py-4 bg-gray-50 rounded-2xl min-w-[120px]">
+              <p class="text-3xl font-black text-brand-green"><span data-count="3">0</span>+</p>
+              <p class="text-sm text-gray-500 mt-1">國際專利</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal order-1 lg:order-2 relative">
+          <img
+            src="https://images.unsplash.com/photo-1497435334941-8c899ee9e9e0?auto=format&fit=crop&w=1200&q=80"
+            alt="綠色能源與自然風光"
+            class="rounded-2xl shadow-2xl w-full aspect-[4/3] object-cover"
+          />
+          <div class="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-brand-green text-white p-5 sm:p-6 rounded-2xl shadow-xl max-w-[220px]">
+            <p class="text-brand-orange-light font-bold text-lg mb-1">我們的使命</p>
+            <p class="text-sm text-white/90 leading-relaxed">把太陽帶回家，讓潔淨能源觸手可及。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="py-20 sm:py-28 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14 reveal">
+        <span class="text-brand-orange font-semibold text-sm tracking-wider uppercase">Leadership</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-brand-green">創辦人團隊</h2>
+        <p class="mt-4 max-w-2xl mx-auto text-gray-600">
+          三位博士級創辦人，匯聚能源工程、材料科學與環境科學的頂尖專業。
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <article class="reveal group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+          <div class="relative overflow-hidden aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&h=650&q=80"
+              alt="Dr. 王一一"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-green-dark/90 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <p class="text-brand-orange-light text-xs font-semibold">CEO</p>
+              <h3 class="text-xl font-bold">Dr. 王一一</h3>
+              <p class="text-sm text-white/80">Dr. Wong Yat Yat</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm font-semibold text-brand-green mb-2">首席執行官（CEO）</p>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              天天大學能源工程博士（DEng in Energy Engineering），專長太陽能材料與系統整合，曾在太陽能研究院工作 6 年，帶領公司策略與市場拓展。
+            </p>
+          </div>
+        </article>
+        <article class="reveal group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow" style="transition-delay: 0.1s">
+          <div class="relative overflow-hidden aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&h=650&q=80"
+              alt="Dr. 何十"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-green-dark/90 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <p class="text-brand-orange-light text-xs font-semibold">CTO</p>
+              <h3 class="text-xl font-bold">Dr. 何十</h3>
+              <p class="text-sm text-white/80">Dr. Ho Sub</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm font-semibold text-brand-green mb-2">首席技術官（CTO）</p>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              福來大學材料科學哲學博士（PhD in Materials Science），專注高效薄膜太陽能技術，擁有 3 項國際專利，主導核心技術研發。
+            </p>
+          </div>
+        </article>
+        <article class="reveal group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow" style="transition-delay: 0.2s">
+          <div class="relative overflow-hidden aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&h=650&q=80"
+              alt="Dr. 李一二"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-green-dark/90 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <p class="text-brand-orange-light text-xs font-semibold">CPO</p>
+              <h3 class="text-xl font-bold">Dr. 李一二</h3>
+              <p class="text-sm text-white/80">Dr. Li Yat Ei</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm font-semibold text-brand-green mb-2">首席產品官（CPO）</p>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              仁德大學環境科學博士（DSc in Environmental Science），專長產品設計與用戶體驗，曾領導多個可再生能源項目，打造以人為本的產品線。
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14 reveal">
+        <span class="text-brand-orange font-semibold text-sm tracking-wider uppercase">Products</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-brand-green">產品亮點與核心優勢</h2>
+        <p class="mt-4 max-w-2xl mx-auto text-gray-600">
+          三大產品線，滿足家居、戶外與陽台發電需求。
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+        <article class="reveal bg-gray-50 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow">
+          <img
+            src="https://images.unsplash.com/photo-1558449028-b05a53d508cf?auto=format&fit=crop&w=800&q=80"
+            alt="家用屋頂微型太陽能板"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-brand-green mb-2">家用屋頂微型太陽能板</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">輕量化模組設計，適合現有住宅屋頂，無需大規模改裝即可快速部署。</p>
+          </div>
+        </article>
+        <article class="reveal bg-gray-50 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow" style="transition-delay: 0.1s">
+          <img
+            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80"
+            alt="戶外折疊便攜太陽能板"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-brand-green mb-2">戶外折疊便攜太陽能板</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">摺疊收納、隨身攜帶，露營、應急與戶外活動的理想潔淨電力夥伴。</p>
+          </div>
+        </article>
+        <article class="reveal bg-gray-50 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow" style="transition-delay: 0.2s">
+          <img
+            src="https://images.unsplash.com/photo-1613665819132-ab787004b461?auto=format&fit=crop&w=800&q=80"
+            alt="陽台小型發電系統"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-brand-green mb-2">陽台小型發電系統</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">專為都市公寓設計，陽台即可安裝，即插即用，輕鬆開始綠色發電。</p>
+          </div>
+        </article>
+      </div>
+      <div class="reveal grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto text-center">
+        <div class="p-8 rounded-2xl bg-brand-green text-white">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-white/20 flex items-center justify-center text-2xl">⚡</div>
+          <h3 class="font-bold text-lg mb-2">極致輕便</h3>
+          <p class="text-sm text-white/85">模組重量較傳統方案減輕達 40%，搬運與安裝更省力。</p>
+        </div>
+        <div class="p-8 rounded-2xl bg-brand-orange text-white">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-white/20 flex items-center justify-center text-2xl">🔧</div>
+          <h3 class="font-bold text-lg mb-2">安裝簡單</h3>
+          <p class="text-sm text-white/85">免工具快裝設計，一般家庭 30 分鐘內即可完成基本架設。</p>
+        </div>
+        <div class="p-8 rounded-2xl bg-brand-green-dark text-white sm:col-span-1">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-white/20 flex items-center justify-center text-2xl">📈</div>
+          <h3 class="font-bold text-lg mb-2">高轉換效率</h3>
+          <p class="text-sm text-white/85">採用先進薄膜技術，實驗室轉換效率達 23.5%，穩定輸出。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech" class="py-20 sm:py-28 bg-gray-50 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center mb-14 reveal">
+        <span class="text-brand-orange font-semibold text-sm tracking-wider uppercase">Innovation</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-brand-green">技術創新與成就</h2>
+        <p class="mt-4 max-w-2xl mx-auto text-gray-600">
+          以科學驅動創新，持續突破微型太陽能的效能邊界。
+        </p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <div class="reveal">
+          <img
+            src="https://images.unsplash.com/photo-1502920917128-1aa500764b20?auto=format&fit=crop&w=1200&q=80"
+            alt="太陽能技術研發"
+            class="rounded-2xl shadow-xl w-full aspect-video object-cover"
+          />
+        </div>
+        <div class="reveal space-y-6">
+          <div class="flex gap-4 p-5 bg-white rounded-xl shadow-sm">
+            <span class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-orange/15 text-brand-orange font-bold flex items-center justify-center">01</span>
+            <div>
+              <h3 class="font-bold text-brand-green">高效薄膜太陽能技術</h3>
+              <p class="text-sm text-gray-600 mt-1">由 CTO Dr. 何十主導，採用新一代薄膜材料，在弱光環境下仍保持優異發電表現。</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-5 bg-white rounded-xl shadow-sm">
+            <span class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-orange/15 text-brand-orange font-bold flex items-center justify-center">02</span>
+            <div>
+              <h3 class="font-bold text-brand-green">3 項國際專利</h3>
+              <p class="text-sm text-gray-600 mt-1">涵蓋輕量化結構、快裝接口與智能功率管理，構築堅實的技術護城河。</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-5 bg-white rounded-xl shadow-sm">
+            <span class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-orange/15 text-brand-orange font-bold flex items-center justify-center">03</span>
+            <div>
+              <h3 class="font-bold text-brand-green">系統整合 6 年研發積累</h3>
+              <p class="text-sm text-gray-600 mt-1">CEO 團隊源自太陽能研究院，將學術成果轉化為可量產的民用產品。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal max-w-3xl mx-auto">
+        <div class="relative flex flex-col items-center">
+          <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-brand-green/20 -translate-x-1/2 hidden sm:block"></div>
+          <div class="relative z-10 w-full flex flex-col items-center gap-10">
+            <div class="text-center bg-white px-8 py-5 rounded-2xl shadow-md border border-brand-green/10 max-w-md">
+              <p class="text-brand-orange font-bold">2023 Q1</p>
+              <p class="font-semibold text-brand-green mt-1">公司成立 · 首款陽台系統原型</p>
+            </div>
+            <div class="text-center bg-white px-8 py-5 rounded-2xl shadow-md border border-brand-green/10 max-w-md">
+              <p class="text-brand-orange font-bold">2023 Q4</p>
+              <p class="font-semibold text-brand-green mt-1">便攜折疊系列上市 · 效率突破 22%</p>
+            </div>
+            <div class="text-center bg-white px-8 py-5 rounded-2xl shadow-md border border-brand-green/10 max-w-md">
+              <p class="text-brand-orange font-bold">2024 Q2</p>
+              <p class="font-semibold text-brand-green mt-1">屋頂微型系列量產 · 轉換效率達 23.5%</p>
+            </div>
+            <div class="text-center bg-brand-green px-8 py-5 rounded-2xl shadow-md text-white max-w-md">
+              <p class="text-brand-orange-light font-bold">2025</p>
+              <p class="font-semibold mt-1">服務超過 5,000 個家庭 · 持續拓展大中華市場</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14 reveal">
+        <span class="text-brand-orange font-semibold text-sm tracking-wider uppercase">Testimonials</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-brand-green">客戶見證</h2>
+        <p class="mt-4 max-w-2xl mx-auto text-gray-600">
+          真實用戶的聲音，見證「把太陽帶回家」的承諾。
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <blockquote class="reveal bg-gray-50 p-8 rounded-2xl border border-gray-100">
+          <div class="flex gap-1 text-brand-orange mb-4">★★★★★</div>
+          <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+            「在陽台裝了小型發電系統後，夏天電費明顯下降。安裝過程比想像中簡單，半小時就搞定了，非常滿意！」
+          </p>
+          <footer class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&h=80&q=80" alt="" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <p class="font-semibold text-brand-green">陳美玲</p>
+              <p class="text-xs text-gray-500">台北 · 公寓住戶</p>
+            </div>
+          </footer>
+        </blockquote>
+        <blockquote class="reveal bg-gray-50 p-8 rounded-2xl border border-gray-100" style="transition-delay: 0.1s">
+          <div class="flex gap-1 text-brand-orange mb-4">★★★★★</div>
+          <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+            「經常露營，折疊便攜板成了必備裝備。輕、好收納，白天充電晚上用，完全離網也能安心。」
+          </p>
+          <footer class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&h=80&q=80" alt="" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <p class="font-semibold text-brand-green">林志偉</p>
+              <p class="text-xs text-gray-500">台中 · 戶外愛好者</p>
+            </div>
+          </footer>
+        </blockquote>
+        <blockquote class="reveal bg-gray-50 p-8 rounded-2xl border border-gray-100" style="transition-delay: 0.2s">
+          <div class="flex gap-1 text-brand-orange mb-4">★★★★★</div>
+          <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+            「屋頂微型板幫我家減少約三成電費。團隊專業、產品質量好，是年輕公司裡少見的可靠品牌。」
+          </p>
+          <footer class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&h=80&q=80" alt="" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <p class="font-semibold text-brand-green">黃國強</p>
+              <p class="text-xs text-gray-500">新竹 · 透天厝屋主</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 sm:py-28 bg-brand-green relative overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1466611653911-9508157e163b?auto=format&fit=crop&w=1920&q=80"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover opacity-20"
+    />
+    <div class="absolute inset-0 bg-brand-green/90"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">一起把太陽帶回家</h2>
+        <p class="text-white/85 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+          無論您是家庭用戶、經銷夥伴或媒體朋友，我們都期待與您攜手，共創潔淨能源的未來。
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <a href="mailto:hello@xiai-solar.com" class="px-8 py-4 bg-brand-orange text-white font-bold rounded-full hover:bg-brand-orange-light transition-all hover:scale-105 shadow-lg">
+            寄信聯絡我們
+          </a>
+          <a href="tel:+85221234567" class="px-8 py-4 bg-white text-brand-green font-bold rounded-full hover:bg-gray-100 transition-all">
+            +852 2123 4567
+          </a>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6 text-center text-white/90 text-sm max-w-2xl mx-auto">
+          <div class="p-4 rounded-xl bg-white/10 backdrop-blur">
+            <p class="font-semibold text-brand-orange-light mb-1">電郵</p>
+            <p>hello@xiai-solar.com</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/10 backdrop-blur">
+            <p class="font-semibold text-brand-orange-light mb-1">地址</p>
+            <p>香港九龍灣創新科技中心 8 樓</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/10 backdrop-blur">
+            <p class="font-semibold text-brand-orange-light mb-1">辦公時間</p>
+            <p>週一至週五 09:00–18:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-brand-green-dark text-white/70 py-8 text-center text-sm">
+    <p>© 2023–2026 喜愛太陽能科技有限公司 · 把太陽帶回家</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const navLogoText = document.querySelector('.nav-logo-text');
+    const menuIcon = document.querySelector('.nav-menu-icon');
+
+    function updateNavbar() {
+      if (window.scrollY > 60) {
+        navbar.classList.add('nav-scrolled');
+        navLinks.forEach(function (el) {
+          el.classList.remove('text-white/90');
+          el.classList.add('text-brand-green');
+        });
+        if (navLogoText) {
+          navLogoText.classList.remove('text-white');
+          navLogoText.classList.add('text-brand-green');
+        }
+        if (menuIcon) {
+          menuIcon.classList.remove('text-white');
+          menuIcon.classList.add('text-brand-green');
+        }
+      } else {
+        navbar.classList.remove('nav-scrolled');
+        navLinks.forEach(function (el) {
+          el.classList.add('text-white/90');
+          el.classList.remove('text-brand-green');
+        });
+        if (navLogoText) {
+          navLogoText.classList.add('text-white');
+          navLogoText.classList.remove('text-brand-green');
+        }
+        if (menuIcon) {
+          menuIcon.classList.add('text-white');
+          menuIcon.classList.remove('text-brand-green');
+        }
+      }
+    }
+
+    window.addEventListener('scroll', updateNavbar);
+    updateNavbar();
+
+    menuBtn.addEventListener('click', function () {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      revealObserver.observe(el);
+    });
+
+    document.querySelectorAll('.reveal').forEach(function (el, i) {
+      if (i < 6) {
+        setTimeout(function () {
+          el.classList.add('visible');
+        }, 150 + i * 80);
+      }
+    });
+
+    function animateCount(el) {
+      const target = parseFloat(el.getAttribute('data-count'));
+      const isFloat = String(target).includes('.');
+      const duration = 1500;
+      const start = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = isFloat ? current.toFixed(1) : Math.floor(current);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = isFloat ? target.toFixed(1) : target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    const countObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            if (!el.dataset.animated) {
+              el.dataset.animated = 'true';
+              if (el.getAttribute('data-count') === '2023') return;
+              animateCount(el);
+            }
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      if (el.getAttribute('data-count') !== '2023') {
+        el.textContent = '0';
+      }
+      countObserver.observe(el);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        const id = anchor.getAttribute('href');
+        if (id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
